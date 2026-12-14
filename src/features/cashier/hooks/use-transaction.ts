@@ -18,12 +18,7 @@ import { generateReceiptData } from '@/utils/receipt-data'
 import { generateReceiptHTML } from '@/utils/receipt-html'
 import { transactionOperations } from '@/features/transactions/actions/transaction-operations'
 import { useSettings } from '@/features/settings/hooks/use-settings'
-type TransactionSummary = {
-  transactionId: string
-  payment_method: PaymentMethod
-  payment_status: PaymentStatus
-  amount: number
-}
+
 export function useTransaction(
   cart: CartItem[],
   total: number,
