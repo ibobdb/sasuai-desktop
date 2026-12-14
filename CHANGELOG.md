@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.11.0](https://github.com/ibobdb/sasuai-desktop/compare/v1.10.4...v1.11.0) (2026-12-14)
+
+
+### Features
+
+* fixing amount summary display ([dd63118](https://github.com/ibobdb/sasuai-desktop/commit/dd631184ee69c2f254a990010ea69147a5be0661))
+
 ## [1.10.4](https://github.com/ibobdb/sasuai-desktop/compare/v1.10.3...v1.10.4) (2026-11-21)
 
 
