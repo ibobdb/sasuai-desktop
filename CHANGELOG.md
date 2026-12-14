@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.11.1](https://github.com/ibobdb/sasuai-desktop/compare/v1.11.0...v1.11.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* fix lint ([cbd6c4e](https://github.com/ibobdb/sasuai-desktop/commit/cbd6c4e29b486101ea647f648751394e7f7103ee))
+
 ## [1.11.0](https://github.com/ibobdb/sasuai-desktop/compare/v1.10.4...v1.11.0) (2026-12-14)
 
 
