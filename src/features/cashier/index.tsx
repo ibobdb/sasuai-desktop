@@ -67,7 +67,7 @@ function Cashier() {
     cart.clearCart()
     memberDiscounts.clearMemberData()
     globalDiscount.clearGlobalDiscount()
-    transaction.setPaymentAmount(0)
+    transaction.resetPayment()
   }, [cart, memberDiscounts, globalDiscount, transaction])
 
   const handleOpenPaymentDialog = useCallback(() => {

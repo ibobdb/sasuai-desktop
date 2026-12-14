@@ -153,6 +153,7 @@ export interface UseTransactionReturn {
   setPaymentDialogOpen: (open: boolean) => void
   handlePayment: () => Promise<void>
   handleStatusDialogClose: () => void
+  resetPayment: () => void
   retryPrintReceipt: () => Promise<void>
 }
 

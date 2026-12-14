@@ -18,7 +18,12 @@ import { generateReceiptData } from '@/utils/receipt-data'
 import { generateReceiptHTML } from '@/utils/receipt-html'
 import { transactionOperations } from '@/features/transactions/actions/transaction-operations'
 import { useSettings } from '@/features/settings/hooks/use-settings'
-
+type TransactionSummary = {
+  transactionId: string
+  payment_method: PaymentMethod
+  payment_status: PaymentStatus
+  amount: number
+}
 export function useTransaction(
   cart: CartItem[],
   total: number,
@@ -32,7 +37,6 @@ export function useTransaction(
   const { settings } = useSettings()
   const { user } = useAuthStore()
   const processTransactionMutation = useProcessTransaction()
-
   const [paymentMethod, setPaymentMethodState] = useState<PaymentMethod>('cash')
   const [paymentAmount, setPaymentAmount] = useState<number>(0)
   const [paymentDialogOpen, setPaymentDialogOpen] = useState(false)
@@ -40,6 +44,7 @@ export function useTransaction(
   const [paymentStatus, setPaymentStatus] = useState<PaymentStatus>({
     success: false
   })
+
   const [isRetryingPrint, setIsRetryingPrint] = useState(false)
 
   // Custom payment method setter to handle non-cash payment amounts
@@ -48,7 +53,7 @@ export function useTransaction(
       setPaymentMethodState(method)
 
       // Auto-set payment amount for non-cash methods
-      if (method !== 'cash') {
+      if (method != 'cash') {
         setPaymentAmount(total)
       } else {
         // Reset to 0 for cash payments to allow manual input
@@ -57,7 +62,10 @@ export function useTransaction(
     },
     [total]
   )
-
+  const resetPayment = useCallback(async () => {
+    setPaymentMethodState('cash')
+    setPaymentAmount(0)
+  }, [])
   const isProcessingTransaction = processTransactionMutation.isPending
 
   const validateTransaction = useCallback((): boolean => {
@@ -130,6 +138,7 @@ export function useTransaction(
         const detailResponse = await transactionOperations.fetchItemDetail(transactionId)
 
         if (!detailResponse.success || !detailResponse.data) {
+          toast.error(t('cashier.paymentStatus.printError'))
           return
         }
 
@@ -186,7 +195,6 @@ export function useTransaction(
 
   const handlePayment = useCallback(async (): Promise<void> => {
     if (isProcessingTransaction || !validateTransaction()) return
-
     try {
       const totalAmount = cart.reduce((sum, item) => sum + item.subtotal, 0)
       const finalAmount = totalAmount - totalDiscount
@@ -227,7 +235,6 @@ export function useTransaction(
 
       if (result.success) {
         const change = paymentMethod === 'cash' ? paymentAmount - finalAmount : 0
-
         setPaymentStatus({
           success: true,
           transactionId: result.data.tranId,
@@ -244,15 +251,15 @@ export function useTransaction(
           errorMessage: result.message || t('cashier.paymentStatus.errorDefault')
         })
       }
-
-      setPaymentDialogOpen(false)
-      setPaymentStatusDialogOpen(true)
     } catch (error) {
       setPaymentStatus({
         success: false,
         errorMessage:
           error instanceof Error ? error.message : t('cashier.paymentStatus.errorDefault')
       })
+      setPaymentDialogOpen(false)
+      setPaymentStatusDialogOpen(true)
+    } finally {
       setPaymentDialogOpen(false)
       setPaymentStatusDialogOpen(true)
     }
@@ -269,8 +276,7 @@ export function useTransaction(
     paymentMethod,
     paymentAmount,
     processTransactionMutation,
-    printReceiptAfterTransaction,
-    t
+    printReceiptAfterTransaction
   ])
 
   const handleStatusDialogClose = useCallback(() => {
@@ -293,6 +299,7 @@ export function useTransaction(
     setPaymentDialogOpen,
     handlePayment,
     handleStatusDialogClose,
-    retryPrintReceipt
+    retryPrintReceipt,
+    resetPayment
   }
 }
