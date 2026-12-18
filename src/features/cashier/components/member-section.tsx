@@ -1,6 +1,6 @@
 import { useState, useEffect, memo, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
-import { X, Ticket, Check, UserPlus, Phone, CreditCard, Mail, MapPin } from 'lucide-react'
+import { X, Ticket, Check, Phone, CreditCard, Trash } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
@@ -91,175 +91,142 @@ export function MemberSection({
   const hasAvailableDiscounts = availableDiscounts.length > 0
 
   return (
-    <div className="space-y-3">
-      <div className="flex items-center">
-        <h3 className="font-medium flex items-center">
-          <UserPlus className="h-4 w-4 mr-2 text-muted-foreground" />
-          {t('cashier.memberSection.title')}
-        </h3>
-      </div>
-
-      {/* Always show the search component */}
+    <div className="space-y-2">
       <MemberSearch onMemberSelect={handleMemberSelect} />
-
       {selectedMember && (
         <Card className="overflow-hidden">
-          {/* Member header with tier badge */}
-          <div className="p-3 bg-primary/5 border-b flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <Avatar className="h-10 w-10 border">
-                <AvatarFallback className="bg-primary text-primary-foreground text-base font-medium">
-                  {selectedMember.name.charAt(0).toUpperCase()}
-                </AvatarFallback>
-              </Avatar>
-              <div>
-                <h4 className="font-medium line-clamp-1">{selectedMember.name}</h4>
-                <div className="flex items-center">
-                  <Badge className={getTierBadgeVariant(selectedMember.tier?.name)}>
-                    {selectedMember.tier?.name || t('cashier.tiers.regular')}
-                  </Badge>
-                  <div className="ml-2 flex items-center text-amber-500 dark:text-amber-400 font-medium">
-                    <span className="text-sm">
-                      {selectedMember.totalPoints} {t('cashier.memberSection.points')}
-                    </span>
-                  </div>
-                </div>
+          {/* Member info */}
+          <div className="space-y-2 bg-primary/5 p-3">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex min-w-0 items-center gap-2">
+                <Avatar className="h-10 w-10 shrink-0 border">
+                  <AvatarFallback className="bg-primary text-primary-foreground text-base font-medium">
+                    {selectedMember.name.charAt(0).toUpperCase()}
+                  </AvatarFallback>
+                </Avatar>
+                <h4 className="min-w-0 font-medium line-clamp-1">{selectedMember.name}</h4>
               </div>
+              <Button
+                type="button"
+                variant="destructive"
+                size="sm"
+                onClick={clearMember}
+                className="h-7 shrink-0 px-2"
+              >
+                <Trash className="h-3 w-3" />
+              </Button>
             </div>
 
-            {/* Clear member button */}
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={clearMember}
-              className="h-7 px-2 text-muted-foreground hover:text-foreground"
-            >
-              <X className="h-3 w-3 mr-1" /> {t('cashier.memberSection.clear')}
-            </Button>
-          </div>
-
-          {/* Member contact details - compact layout */}
-          <div className="px-3 pb-2 space-y-1.5 text-sm">
-            <div className="flex items-center gap-2">
-              <Phone className="h-4 w-4 text-muted-foreground" />
-              <span>{selectedMember.phone}</span>
+            <div className="flex items-center justify-between gap-2 text-sm">
+              <Badge className={getTierBadgeVariant(selectedMember.tier?.name)}>
+                {selectedMember.tier?.name || t('cashier.tiers.regular')}
+              </Badge>
+              <span className="font-medium text-amber-500 dark:text-amber-400">
+                {selectedMember.totalPoints} {t('cashier.memberSection.points')}
+              </span>
             </div>
 
-            {selectedMember.cardId && (
-              <div className="flex items-center gap-2">
-                <CreditCard className="h-4 w-4 text-muted-foreground" />
-                <span>ID: {selectedMember.cardId}</span>
-              </div>
-            )}
-
-            {selectedMember.email && (
-              <div className="flex items-center gap-2">
-                <Mail className="h-4 w-4 text-muted-foreground" />
-                <span className="truncate">{selectedMember.email}</span>
-              </div>
-            )}
-
-            {selectedMember.address && (
-              <div className="flex items-start gap-2">
-                <MapPin className="h-4 w-4 text-muted-foreground mt-0.5" />
-                <span className="line-clamp-1">{selectedMember.address}</span>
-              </div>
-            )}
-          </div>
-
-          {/* Available Discounts Section */}
-          {selectedMember && (
-            <>
-              {hasAvailableDiscounts ? (
-                <div className="p-2 bg-primary/5 border-t">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                    <div className="flex items-center">
-                      <Ticket className="h-4 w-4 mr-1 text-green-600 dark:text-green-500" />
-                      <span className="font-medium">
-                        {t('cashier.memberSection.availableDiscounts')}
-                      </span>
-                    </div>
-
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          className={
-                            selectedDiscount
-                              ? 'text-green-600 border-green-200 hover:bg-green-50 w-full sm:w-auto h-8 text-sm'
-                              : 'w-full sm:w-auto h-8 text-sm'
-                          }
-                        >
-                          {selectedDiscount
-                            ? `${selectedDiscount.name} (${formatDiscount(selectedDiscount)})`
-                            : t('cashier.memberSection.selectDiscount')}
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end" className="w-[280px] sm:w-auto">
-                        {availableDiscounts.map((discount) => {
-                          const sourceLabel = getSourceLabel(discount)
-
-                          return (
-                            <DropdownMenuItem
-                              key={`${discount.source}-${discount.id}`}
-                              onClick={() => onMemberDiscountSelect?.(discount)}
-                              className={selectedDiscount?.id === discount.id ? 'bg-accent' : ''}
-                            >
-                              <div className="flex flex-col w-full">
-                                <div className="flex items-center justify-between">
-                                  <div className="flex flex-col">
-                                    <span className="font-medium">{discount.name}</span>
-                                    <span className="text-xs text-muted-foreground">
-                                      {sourceLabel}
-                                    </span>
-                                  </div>
-                                  <div className="flex items-center">
-                                    {selectedDiscount?.id === discount.id && (
-                                      <Check className="h-3 w-3 mr-1 text-green-600" />
-                                    )}
-                                    <span className="text-xs font-medium">
-                                      {formatDiscount(discount)}
-                                    </span>
-                                  </div>
-                                </div>
-                                {discount.minPurchase > 0 && (
-                                  <div className="text-xs text-muted-foreground mt-1">
-                                    Min. purchase: Rp {discount.minPurchase.toLocaleString()}
-                                  </div>
-                                )}
-                              </div>
-                            </DropdownMenuItem>
-                          )
-                        })}
-
-                        {selectedDiscount && (
-                          <>
-                            <div className="border-t my-1" />
-                            <DropdownMenuItem
-                              onClick={() => onMemberDiscountSelect?.(null)}
-                              className="text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/50 font-medium"
-                            >
-                              <X className="h-4 w-4 mr-1.5" />
-                              {t('cashier.memberSection.removeDiscount')}
-                            </DropdownMenuItem>
-                          </>
-                        )}
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  </div>
-                </div>
-              ) : (
-                <div className="p-2 bg-muted/20 border-t">
-                  <div className="flex items-center">
-                    <Ticket className="h-4 w-4 mr-1 text-muted-foreground" />
-                    <span className="text-muted-foreground">
-                      {t('cashier.memberSection.noDiscountsAvailable')}
-                    </span>
-                  </div>
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm">
+              {selectedMember.cardId && (
+                <div className="flex items-center gap-2 font-semibold">
+                  <CreditCard className="h-4 w-4 text-muted-foreground" />
+                  <span>ID: {selectedMember.cardId}</span>
                 </div>
               )}
-            </>
+              <div className="flex items-center gap-2">
+                <Phone className="h-4 w-4 text-muted-foreground" />
+                <span>{selectedMember.phone}</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Discount */}
+          {hasAvailableDiscounts ? (
+            <div className="border-t bg-primary/5 p-3">
+              <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+                <div className="flex items-center gap-1">
+                  <Ticket className="h-4 w-4 text-green-600 dark:text-green-500" />
+                  <span className="font-medium">
+                    {t('cashier.memberSection.availableDiscounts')}
+                  </span>
+                </div>
+
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className={
+                        selectedDiscount
+                          ? 'h-8 w-full min-w-0 border-green-200 text-sm text-green-600 hover:bg-green-50 dark:border-green-900 dark:text-green-500 dark:hover:bg-green-950/50 sm:w-auto sm:max-w-[60%]'
+                          : 'h-8 w-full text-sm sm:w-auto'
+                      }
+                    >
+                      <span className="truncate">
+                        {selectedDiscount
+                          ? `${selectedDiscount.name} (${formatDiscount(selectedDiscount)})`
+                          : t('cashier.memberSection.selectDiscount')}
+                      </span>
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" className="w-[280px] sm:w-auto">
+                    {availableDiscounts.map((discount) => {
+                      const sourceLabel = getSourceLabel(discount)
+
+                      return (
+                        <DropdownMenuItem
+                          key={`${discount.source}-${discount.id}`}
+                          onClick={() => onMemberDiscountSelect?.(discount)}
+                          className={selectedDiscount?.id === discount.id ? 'bg-accent' : ''}
+                        >
+                          <div className="flex w-full flex-col gap-1">
+                            <div className="flex items-center justify-between gap-3">
+                              <div className="flex min-w-0 flex-col">
+                                <span className="truncate font-medium">{discount.name}</span>
+                                <span className="text-xs text-muted-foreground">{sourceLabel}</span>
+                              </div>
+                              <div className="flex shrink-0 items-center gap-1">
+                                {selectedDiscount?.id === discount.id && (
+                                  <Check className="h-3 w-3 text-green-600" />
+                                )}
+                                <span className="text-xs font-medium">
+                                  {formatDiscount(discount)}
+                                </span>
+                              </div>
+                            </div>
+                            {discount.minPurchase > 0 && (
+                              <div className="text-xs text-muted-foreground">
+                                Min. purchase: Rp {discount.minPurchase.toLocaleString()}
+                              </div>
+                            )}
+                          </div>
+                        </DropdownMenuItem>
+                      )
+                    })}
+
+                    {selectedDiscount && (
+                      <>
+                        <div className="my-1 border-t" />
+                        <DropdownMenuItem
+                          onClick={() => onMemberDiscountSelect?.(null)}
+                          className="font-medium text-red-500 hover:bg-red-50 hover:text-red-600 focus:bg-red-50 focus:text-red-600 dark:hover:bg-red-950/50 dark:focus:bg-red-950/50"
+                        >
+                          <X className="mr-1.5 h-4 w-4" />
+                          {t('cashier.memberSection.removeDiscount')}
+                        </DropdownMenuItem>
+                      </>
+                    )}
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </div>
+            </div>
+          ) : (
+            <div className="flex items-center justify-center gap-1 border-t bg-muted/10 p-3">
+              <Ticket className="h-4 w-4 text-muted-foreground" />
+              <span className="text-sm uppercase text-muted-foreground">
+                {t('cashier.memberSection.noDiscountsAvailable')}
+              </span>
+            </div>
           )}
         </Card>
       )}

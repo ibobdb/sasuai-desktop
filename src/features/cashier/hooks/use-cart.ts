@@ -1,6 +1,6 @@
 import { useState, useCallback, useMemo } from 'react'
 import { Product, CartItem, Discount, UseCartReturn } from '@/types/cashier'
-
+import { toast } from 'sonner'
 export function useCart(): UseCartReturn {
   const [cart, setCart] = useState<CartItem[]>([])
 
@@ -25,7 +25,11 @@ export function useCart(): UseCartReturn {
         product.batches && product.batches.length > 0
           ? product.batches.find((b) => b.remainingQuantity > 0)
           : null
-
+      toast(`${product.name}`, {
+        position: 'top-right',
+        duration: 3000,
+        description: `Produk ditambahkan`
+      })
       setCart((prevCart) => {
         const existingItem = prevCart.find((item) => item.id === product.id)
 
@@ -52,6 +56,7 @@ export function useCart(): UseCartReturn {
         }
 
         const itemSubtotal = product.price * quantity
+
         return [
           ...prevCart,
           {

@@ -56,7 +56,7 @@ export function MemberSearch({ onMemberSelect }: MemberSearchProps) {
   } = memberSearch
 
   return (
-    <div className="space-y-1.5">
+    <div className="space-y-1">
       <div className="relative px-1">
         <Input
           ref={inputRef}
@@ -65,7 +65,7 @@ export function MemberSearch({ onMemberSelect }: MemberSearchProps) {
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={handleKeyDown}
           onFocus={handleInputFocus}
-          className="pr-14 h-9"
+          className="pr-16 h-9"
           tabIndex={2}
           data-member-search-input
         />

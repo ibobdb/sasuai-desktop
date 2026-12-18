@@ -211,11 +211,11 @@ function Cashier() {
 
   return (
     <Main>
-      <div className="flex flex-col lg:flex-row gap-6 pb-20 lg:pb-6">
+      <div className="flex flex-col lg:flex-row gap-2 lg:pb-6">
         {/* Left Panel - Product Search & Cart */}
-        <div className="flex-1 space-y-6">
+        <div className="flex-1 space-y-2">
           <div className="space-y-2">
-            <h3 className="text-lg font-medium">{t('cashier.productSearch.title')}</h3>
+            {/* <h3 className="text-lg uppercase font-medium">{t('cashier.productSearch.title')}</h3> */}
             <ProductSearch onProductSelect={cart.addToCart} inputRef={productSearchRef} />
           </div>
 

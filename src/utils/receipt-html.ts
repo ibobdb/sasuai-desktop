@@ -465,7 +465,6 @@ export function generateReceiptHTML(
       <div class="footer">
         <div>${footer.thankYouMessage}</div>
         <div>${footer.returnMessage}</div>
-        <div style="margin-top: 5px;">Powered by samunu x ibobdb</div>
       </div>
     </body>
     </html>

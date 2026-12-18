@@ -84,10 +84,18 @@ function ProductSearch({
   const handleAddWithQuantity = useCallback(
     (product: Product, quantity: number) => {
       onProductSelect(product, quantity)
+
       setQuantityDialogOpen(false)
       setSelectedProduct(null)
       clearSearch()
-      activeInputRef.current?.focus()
+
+      if (timerRef.current) {
+        clearTimeout(timerRef.current)
+      }
+
+      timerRef.current = setTimeout(() => {
+        activeInputRef.current?.focus()
+      }, 150)
     },
     [onProductSelect, clearSearch, activeInputRef]
   )
@@ -95,15 +103,17 @@ function ProductSearch({
   const handleProductSelect = useCallback(
     (product: Product) => {
       handleSelect(product)
+      if (!quickAddMode) return
       if (timerRef.current) {
         clearTimeout(timerRef.current)
       }
+
       timerRef.current = setTimeout(() => {
         clearSearch()
         activeInputRef.current?.focus()
       }, 100)
     },
-    [handleSelect, clearSearch, activeInputRef]
+    [handleSelect, clearSearch, activeInputRef, quickAddMode]
   )
 
   // Auto-focus input when component mounts
@@ -150,7 +160,7 @@ function ProductSearch({
   }
 
   return (
-    <div className="relative">
+    <div className="relative py-2">
       <div className="relative">
         <div className="relative">
           <Input
