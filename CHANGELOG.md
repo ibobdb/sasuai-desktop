@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.12.0](https://github.com/ibobdb/sasuai-desktop/compare/v1.11.1...v1.12.0) (2026-12-30)
+
+
+### Features
+
+* add global state for cart ([03430c7](https://github.com/ibobdb/sasuai-desktop/commit/03430c721184abff0681f5637c75a1a01e14180e))
+* pembaharuan ui, lebih bersih dan ringan ([89c3db8](https://github.com/ibobdb/sasuai-desktop/commit/89c3db8d3a8aeb57c53989f2620a766b7bc37e60))
+
+
+### Bug Fixes
+
+* perbaikan minor ui ([945deef](https://github.com/ibobdb/sasuai-desktop/commit/945deef6f237252a2660feb6911f1e159b6c8075))
+
 ## [1.11.1](https://github.com/ibobdb/sasuai-desktop/compare/v1.11.0...v1.11.1) (2026-12-14)
 
 
