@@ -19,11 +19,12 @@ interface CartStore {
   updateItemDiscount: (id: string, discount: Discount | null) => void
   removeItem: (id: string) => void
   clearCart: () => void
+  cartId: string
 }
-
+const generateCartId = () => crypto.randomUUID()
 export const useCartStore = create<CartStore>()((set) => ({
   cart: [],
-
+  cartId: generateCartId(),
   addToCart: (product, quantity = 1) => {
     const batch = product.batches?.find((b) => b.remainingQuantity > 0)
 
@@ -115,5 +116,5 @@ export const useCartStore = create<CartStore>()((set) => ({
 
   removeItem: (id) => set((state) => ({ cart: state.cart.filter((item) => item.id !== id) })),
 
-  clearCart: () => set({ cart: [] })
+  clearCart: () => set({ cart: [], cartId: generateCartId() })
 }))

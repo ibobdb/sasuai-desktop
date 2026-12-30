@@ -18,9 +18,10 @@ import { generateReceiptData } from '@/utils/receipt-data'
 import { generateReceiptHTML } from '@/utils/receipt-html'
 import { transactionOperations } from '@/features/transactions/actions/transaction-operations'
 import { useSettings } from '@/features/settings/hooks/use-settings'
-//FIXING
+
 export function useTransaction(
   cart: CartItem[],
+  cartId: string,
   total: number,
   totalDiscount: number,
   selectedMemberDiscount: Discount | null,
@@ -39,7 +40,6 @@ export function useTransaction(
   const [paymentStatus, setPaymentStatus] = useState<PaymentStatus>({
     success: false
   })
-
   const [isRetryingPrint, setIsRetryingPrint] = useState(false)
 
   // Custom payment method setter to handle non-cash payment amounts
@@ -223,7 +223,8 @@ export function useTransaction(
         finalAmount,
         paymentMethod,
         cashAmount: paymentMethod === 'cash' ? paymentAmount : undefined,
-        items: transactionItems
+        items: transactionItems,
+        cartId: cartId
       }
 
       const result = await processTransactionMutation.mutateAsync(transactionData)
@@ -282,6 +283,7 @@ export function useTransaction(
   }, [])
 
   return {
+    cartId,
     paymentMethod,
     paymentAmount,
     paymentDialogOpen,

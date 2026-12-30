@@ -73,6 +73,7 @@ export interface UseCartReturn {
   subtotal: number
   productDiscountsTotal: number
   totalItems: number
+  cartId: string
   addToCart: (product: Product, quantity?: number) => void
   removeItem: (id: string) => void
   updateQuantity: (id: string, quantity: number) => void
@@ -148,6 +149,7 @@ export interface UseTransactionReturn {
   paymentStatus: PaymentStatus
   isProcessingTransaction: boolean
   isRetryingPrint: boolean
+  cartId: string
   setPaymentMethod: (method: PaymentMethod) => void
   setPaymentAmount: (amount: number) => void
   setPaymentDialogOpen: (open: boolean) => void
@@ -266,6 +268,7 @@ export type TransactionData = {
   finalAmount: number
   paymentMethod: PaymentMethod
   cashAmount?: number
+  cartId: string
   items: TransactionItem[]
 }
 

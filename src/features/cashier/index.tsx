@@ -55,6 +55,7 @@ function Cashier() {
 
   const transaction = useTransaction(
     cart.cart,
+    cart.cartId,
     calculations.total,
     calculations.totalDiscount,
     memberDiscounts.selectedMemberDiscount,

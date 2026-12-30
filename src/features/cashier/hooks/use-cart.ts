@@ -3,7 +3,7 @@ import { UseCartReturn } from '@/types/cashier'
 import { useCartStore } from '@/stores/cartStore'
 
 export function useCart(): UseCartReturn {
-  const { cart, addToCart, updateQuantity, updateItemDiscount, removeItem, clearCart } =
+  const { cart, addToCart, updateQuantity, updateItemDiscount, removeItem, clearCart, cartId } =
     useCartStore()
 
   const subtotal = useMemo(() => cart.reduce((sum, item) => sum + item.subtotal, 0), [cart])
@@ -20,6 +20,7 @@ export function useCart(): UseCartReturn {
     updateItemDiscount,
     removeItem,
     clearCart,
+    cartId,
     subtotal,
     productDiscountsTotal,
     totalItems
