@@ -230,7 +230,7 @@ function Cashier() {
 
         {/* Right Panel - Transaction Details */}
         <div className="w-full lg:w-[28rem]">
-          <div className="space-y-4 max-h-[calc(100vh-8rem)] overflow-y-auto pb-6">
+          <div className="mt-2 space-y-4 max-h-[calc(100vh-8rem)] overflow-y-auto pb-6">
             <MemberSection
               onMemberSelect={handleMemberSelect}
               onMemberDiscountSelect={handleMemberDiscountSelect}

@@ -45,7 +45,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       <SidebarFooter>
         {state === 'collapsed' ? (
           <a
-            href="https://github.com/nestorzamili"
+            href="https://github.com/ibobdb"
             target="_blank"
             rel="noopener noreferrer"
             className="flex justify-center items-center py-4 hover:text-primary transition-colors"
