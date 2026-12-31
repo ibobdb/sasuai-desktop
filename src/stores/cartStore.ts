@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { Product, CartItem, Discount, UseCartReturn } from '@/types/cashier'
+import { Product, CartItem, Discount } from '@/types/cashier'
 import { toast } from 'sonner'
 export const calculateDiscountAmount = (
   price: number,

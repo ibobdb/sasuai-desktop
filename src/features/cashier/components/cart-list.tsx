@@ -1,15 +1,6 @@
-import { useState, useCallback, memo, useMemo } from 'react'
+import { useState, useCallback, memo } from 'react'
 import { useTranslation } from 'react-i18next'
-import {
-  Minus,
-  Plus,
-  Trash2,
-  ShoppingCart,
-  AlertCircle,
-  ChevronDown,
-  Barcode,
-  X
-} from 'lucide-react'
+import { Minus, Plus, Trash2, AlertCircle, ChevronDown, Barcode, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   Table,
